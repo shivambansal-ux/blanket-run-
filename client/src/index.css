@@ -1,0 +1,105 @@
+@import 'leaflet/dist/leaflet.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    background-color: #060b16;
+    color: #f1f5f9;
+    font-family: 'Inter', system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* Custom sleek scrollbars */
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0a1020;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1e2d4a;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #334b7a;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-[#0D1629]/75 backdrop-blur-xl border border-slate-700/45 rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.35)];
+  }
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300 hover:border-blue-500/40 hover:bg-[#111C34]/85 hover:shadow-[0_12px_40px_rgba(59,130,246,0.12)];
+  }
+  .glass-input {
+    @apply w-full bg-[#091120]/90 border border-slate-700/60 rounded-xl px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-blue-500/70 focus:ring-2 focus:ring-blue-500/20 transition-all;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-teal-500 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-blue-900/30 hover:from-blue-500 hover:to-teal-400 active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-slate-800/80 border border-slate-700/60 px-4 py-2.5 text-sm font-medium text-slate-200 hover:bg-slate-700/80 hover:border-slate-600 active:scale-[0.98] transition-all disabled:opacity-50;
+  }
+  .btn-orange {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-orange-950/40 hover:from-orange-400 hover:to-amber-400 active:scale-[0.98] transition-all disabled:opacity-50;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-red-500/15 border border-red-500/35 px-3.5 py-2 text-sm font-medium text-red-300 hover:bg-red-500/25 hover:text-red-200 active:scale-[0.98] transition-all disabled:opacity-50;
+  }
+}
+
+.ambient-bg {
+  background-image:
+    radial-gradient(ellipse 65% 45% at 15% -5%, rgba(59, 130, 246, 0.16), transparent 60%),
+    radial-gradient(ellipse 55% 40% at 88% 10%, rgba(20, 184, 166, 0.13), transparent 55%),
+    radial-gradient(ellipse 45% 40% at 50% 100%, rgba(249, 115, 22, 0.08), transparent 60%);
+}
+
+.grid-pattern {
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Dark theme Leaflet overrides */
+.leaflet-container {
+  background: #080f1e !important;
+  font-family: 'Inter', system-ui, sans-serif !important;
+  border-radius: 0.75rem;
+}
+.leaflet-popup-content-wrapper {
+  background: #0f172a !important;
+  color: #e2e8f0 !important;
+  border: 1px solid rgba(100, 116, 139, 0.4) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55) !important;
+}
+.leaflet-popup-tip {
+  background: #0f172a !important;
+}
+.leaflet-popup-close-button {
+  color: #94a3b8 !important;
+}
+.leaflet-control-zoom a {
+  background: #0f172a !important;
+  color: #e2e8f0 !important;
+  border-color: rgba(100, 116, 139, 0.35) !important;
+}
+.leaflet-control-zoom a:hover {
+  background: #1e293b !important;
+}
+.leaflet-control-attribution {
+  background: rgba(6, 11, 22, 0.75) !important;
+  color: #64748b !important;
+  font-size: 10px !important;
+}
+.leaflet-control-attribution a {
+  color: #38bdf8 !important;
+}
